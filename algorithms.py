@@ -40,13 +40,14 @@ def find_balance_point(weights: list[int]) -> int:
     # TODO (Commit 4): Implement in O(n) time (avoid nested loops or slicing sum)
     total = sum(weights)
     left_sum  = 0
-    for i in range(len(weights)):
-        right_sum = total - left_sum - weights[i]
+    
+    for i , value in enumerate(weights):
+        right_sum = total - left_sum - value
         
         if left_sum == right_sum:
             return i
         
-        left_sum += weights[1]
+        left_sum += value
         
     return -1
 
