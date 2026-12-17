@@ -3,7 +3,12 @@ from __future__ import annotations
 import hashlib
 import json
 from pathlib import Path
+import math
 
+def _get_student_id() -> str:
+    student_file = Path(__file__).resolve().parent / "student.json"
+    data = json.loads(student_file.read_text(encoding="utf-8"))
+    return str(data["student_id"]).strip()
 
 def get_student_params(student_id: str) -> dict[str, int]:
     """Generate deterministic proof coefficients personalized to student_id.

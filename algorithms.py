@@ -13,10 +13,10 @@ def sum_divisible_in_range(low: int, high: int, k: int) -> int:
     if low > high:
         return 0
     
-    frist = -(-low // k ) * k
+    first = -(-low // k ) * k
     last = (high // k) * k
     
-    if frist > last:
+    if first > last:
         return 0
     
     count = (last - first) // k + 1
@@ -44,7 +44,7 @@ def find_balance_point(weights: list[int]) -> int:
         right_sum = total - left_sum - weights[i]
         
         if left_sum == right_sum:
-            return 1
+            return i
         
         left_sum += weights[1]
         
